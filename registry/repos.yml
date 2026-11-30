@@ -24,30 +24,30 @@ repos:
   - name: alta-prima-indonesia/claude-cowork
     status: active
     autonomy: 0
-    environment: hosted
+    environment: self-hosted
 
   # Admin API. Onboarded via altaprimadev/alta-prima-admin-back-end#37
   - name: alta-prima-indonesia/alta-prima-admin-back-end
     status: active
     autonomy: 2
-    environment: hosted
+    environment: self-hosted
     branch_protection: unavailable
 
   # Prisma schema for the admin API. Onboarded via altaprimadev/alta-prima-admin-prisma#24
   - name: alta-prima-indonesia/alta-prima-admin-prisma
     status: active
     autonomy: 2
-    environment: hosted
+    environment: self-hosted
     branch_protection: unavailable
 
   # Legacy NestJS API. Read-only source for the apsy-api port.
   - name: altaprimadev/apsy-api
     status: frozen
     autonomy: 0
-    environment: hosted
+    environment: self-hosted
 
   # Legacy data export (CSV, SQL). Read-only source for the apsy-api port.
   - name: alta-prima-indonesia/alta-prima-admin-data
     status: frozen
     autonomy: 0
-    environment: hosted
+    environment: self-hosted

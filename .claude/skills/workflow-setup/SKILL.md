@@ -159,7 +159,7 @@ For a label that exists with another color or description, use `-X PATCH "repos/
 | "The runner is new; I'll send it the attach message myself." | The platform grants push access only on a request a person typed in that session. Print it for the human. |
 | "The task is bound to the old runner; I'll leave it." | Runs then go to a session without the repos. Rebind it: delete, then create. |
 | "The token is needed; I'll ask the human to paste it." | Never handle secrets. The human saves it as an Actions secret; the wizard checks only that it exists. |
-| "Protection failed with 403; I'll retry." | 403 means the Free plan. The step waits for H1. |
+| "Protection failed with 403; I'll retry." | 403 means the plan has no protection. The step waits for H1. |
 | "The audit should say what to do next." | The audit reports pass, fail, or error with a reason. The wizard acts; `watchtower` advises. |
 | "The guard blocks the invite; I'll call the API another way." | A guard block is a safety rule. Report it under **Diblok aturan**; never route around it. |
 

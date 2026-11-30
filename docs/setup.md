@@ -8,8 +8,8 @@ Run `/workflow-setup` in an interactive session first. Its wizard does every ste
 | Item | State |
 |---|---|
 | Repo owner | **Organization `alta-prima-indonesia`** since 2026-11-23. The repos moved from the personal account `altaprimadev`. `altaprimadev/apsy-api` (frozen) stays under `altaprimadev`. |
-| GitHub plan | Free. The org Team plan payment is pending. |
-| Branch protection | **Not active.** Private repos on a Free org cannot use it. `gh api repos/<repo>/branches/<branch>/protection` returns 403 "Upgrade to GitHub Pro" for `main` and `development` of `claude-cowork`, `alta-prima-admin-back-end`, and `alta-prima-admin-prisma` (checked 2026-11-23). |
+| GitHub plan | Team (checked 2026-11-30). `apsy-api` stays under the personal account `altaprimadev`, which has no protection support. |
+| Branch protection | **Available, not applied yet.** The Team plan supports it. `gh api repos/<repo>/branches/<branch>/protection` returns 404 "Branch not protected" for `main` of `claude-cowork` and `alta-prima-admin-data`, and for `main`, `development`, and `staging` of `alta-prima-admin-back-end` and `alta-prima-admin-prisma` (checked 2026-11-30). Apply it with `scripts/setup-branch-protection.sh`. |
 | CODEOWNERS | `@adhemukhlis` (a human collaborator) |
 | Network access | **Full** (unrestricted) by owner decision. Outbound data is not restricted. |
 | Autonomy cap | Repos with `branch_protection: unavailable` in `registry/repos.yml` may run above 0 under the compensating rules in `CLAUDE.md`. Every other unprotected repo stays at 0. |
@@ -19,13 +19,13 @@ Run `/workflow-setup` in an interactive session first. Its wizard does every ste
 
 Without branch protection, the gates rest on instructions, the guard hook, and a human who merges by hand. That breaks the brief's rule that the platform enforces integrity. The pilot first accepted this gap because every repo ran at autonomy 0. That reason no longer holds: `alta-prima-admin-back-end` and `alta-prima-admin-prisma` now run at autonomy 2 under the compensating rules, with an agent identity that holds admin rights. The account owner must re-confirm this risk or lower autonomy.
 
-When the `alta-prima-indonesia` org gets the Team plan:
+The org is on the Team plan. To close the gap:
 
 1. Apply branch protection (step 2).
 2. Remove the autonomy cap rows above.
 3. Raise autonomy per repo (step 8).
 
-The org adds teams and per-repo access for a machine user. Team-plan protection rules arrive with the paid plan.
+The org adds teams and per-repo access for a machine user. Team-plan protection rules are available now.
 
 ## 1. Agent identity (account owner)
 

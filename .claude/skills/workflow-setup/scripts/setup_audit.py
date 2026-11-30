@@ -171,7 +171,7 @@ def check_protection(entries, get):
             unread.append(f"{r} (HTTP {code})")
     if plan_blocked:
         h1 = step("H1", "human", "Paket GitHub Team untuk org", "fail",
-                  "proteksi branch ditolak paket Free: " + ", ".join(plan_blocked))
+                  "proteksi branch ditolak paket GitHub (403): " + ", ".join(plan_blocked))
     elif unread and not (ok or none):
         h1 = step("H1", "human", "Paket GitHub Team untuk org", "error", "nggak kebaca")
     else:
